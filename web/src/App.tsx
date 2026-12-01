@@ -7,7 +7,6 @@ import {LoginPage} from "@/pages/LoginPage.tsx";
 import {RegisterPage} from "@/pages/RegisterPage.tsx";
 import {AccountPage} from "@/pages/AccountPage.tsx";
 import {LoginLayout} from "@/components/layout/LoginLayout.tsx";
-import {RequireAuth} from "@/components/twitchviewer-ui/RequireAuth.tsx";
 import {Toaster} from "@/components/ui/sonner.tsx";
 import {StreamerPage} from "@/pages/StreamerPage.tsx";
 

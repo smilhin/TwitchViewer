@@ -1,11 +1,3 @@
-import {Input} from "@/components/ui/input.tsx";
-import {Field, FieldGroup} from "@/components/ui/field.tsx";
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card.tsx";
-import {Button} from "@/components/ui/button.tsx";
-import {type SyntheticEvent, useState} from "react";
-import {useAddStreamer} from "@/hooks/useAddStreamer.ts";
-import {useCurrentUser} from "@/hooks/useCurrentUser.ts";
-import {toast} from "sonner";
 import {StreamerCard} from "@/components/twitchviewer-ui/StreamerCard.tsx";
 import {useStreamers} from "@/hooks/useStreamers.ts";
 import {Skeleton} from "@/components/ui/skeleton.tsx";
