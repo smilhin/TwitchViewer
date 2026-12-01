@@ -34,8 +34,9 @@ export async function getRecordings(channel: string): Promise<Recording[]> {
     return (await scan(channel)).files;
 }
 
-export async function getStreamerSummaries(channels: string[]): Promise<Streamer[]> {
-    console.log(config.recordingsDir);
+export async function getStreamerSummaries(): Promise<Streamer[]> {
+    const channels = await readdir(config.recordingsDir);
+
     return Promise.all(
         channels.map(async (username) => {
             const {files, isStreaming} = await scan(username);
