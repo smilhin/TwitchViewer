@@ -8,10 +8,10 @@ import {
     ComboboxItem,
     ComboboxList
 } from "@/components/ui/combobox.tsx";
-import {useCurrentUser} from "@/hooks/useCurrentUser.ts";
 import {useState} from "react";
 import {getRecordings} from "@/api/recordings.ts";
 import {useQuery} from "@tanstack/react-query";
+import {useStreamers} from "@/hooks/useStreamers.ts";
 
 export function WatchPage() {
     const params = new URLSearchParams(window.location.search);
@@ -22,8 +22,8 @@ export function WatchPage() {
         params.get("file") ?? ""
     );
 
-    const {data: user} = useCurrentUser();
-    const streamers = user?.streamers;
+    const {data: streamerData} = useStreamers();
+    const streamers = streamerData?.map(s => s.username);
 
     const {data: recordingList} = useQuery({
         queryKey: ["recordings", selectedStreamer],

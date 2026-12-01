@@ -14,10 +14,7 @@ const THUMB_FILE = /^[\w-]+_thumb_(\d+)\.png$/;
 
 export async function streamerRoutes(app: FastifyInstance) {
     app.get("/api/streamers", (req, reply) => {
-        const user = getCurrentUser(req);
-        if (!user) return reply.code(401).send({error: "Not logged in"});
-
-        return getStreamerSummaries(user.streamers);
+        return getStreamerSummaries();
     });
 
     app.post<{ Body: { channelName: string } }>(
@@ -73,16 +70,10 @@ export async function streamerRoutes(app: FastifyInstance) {
     app.get<{ Params: { streamer: string } }>(
         "/api/streamer-pfp/:streamer",
         async (req, reply) => {
-            const user = getCurrentUser(req);
-            if (!user) return reply.code(401).send({error: "Not logged in"});
-
             const {streamer} = req.params;
 
             if (!streamer || !CHANNEL.test(streamer)) {
                 return reply.code(400).send({error: "Invalid streamer"});
-            }
-            if (!user.streamers.includes(streamer)) {
-                return reply.code(403).send({error: "Not subscribed to this streamer"});
             }
 
             const path = join(RECORDINGS_DIR, streamer, `${streamer}_pfp.jpg`);
@@ -103,16 +94,11 @@ export async function streamerRoutes(app: FastifyInstance) {
     app.get<{ Params: { streamer: string; recording: string } }>(
         "/api/recordings/:streamer/:recording",
         async (req, reply) => {
-            const user = getCurrentUser(req);
-            if (!user) return reply.code(401).send({error: "Not logged in"});
 
             const {streamer, recording} = req.params;
 
             if (!CHANNEL.test(streamer) || !FILE.test(recording)) {
                 return reply.code(400).send({error: "Invalid streamer or recording"});
-            }
-            if (!user.streamers.includes(streamer)) {
-                return reply.code(403).send({error: "Not subscribed to this streamer"});
             }
 
             const path = join(RECORDINGS_DIR, streamer, recording);
@@ -159,33 +145,22 @@ export async function streamerRoutes(app: FastifyInstance) {
     );
 
     app.get<{ Params: { streamer: string } }>("/api/streamers/:streamer/recordings", async (req, reply) => {
-        const user = getCurrentUser(req);
-        if (!user) return reply.code(401).send({error: "Not logged in"});
-        if (!user.streamers.includes(req.params.streamer)) {
-            return reply.code(403).send({error: "Not subscribed to this streamer"});
-        }
         return getRecordings(req.params.streamer);
     });
 
     app.get<{ Params: { streamer: string; recording: string } }>(
         "/api/thumbnails/:streamer/:recording",
         async (req, reply) => {
-            const user = getCurrentUser(req);
-            if (!user) return reply.code(401).send({ error: "Not logged in" });
-
-            const { streamer, recording } = req.params;
+            const {streamer, recording} = req.params;
             if (!CHANNEL.test(streamer) || !RECORDING.test(recording)) {
-                return reply.code(400).send({ error: "Invalid parameters" });
-            }
-            if (!user.streamers.includes(streamer)) {
-                return reply.code(403).send({ error: "Not subscribed to this streamer" });
+                return reply.code(400).send({error: "Invalid parameters"});
             }
 
             let files: string[];
             try {
                 files = await readdir(join(RECORDINGS_DIR, streamer));
             } catch {
-                return reply.code(404).send({ error: "Streamer not found" });
+                return reply.code(404).send({error: "Streamer not found"});
             }
 
             const thumbs = files
@@ -203,15 +178,10 @@ export async function streamerRoutes(app: FastifyInstance) {
     app.get<{ Params: { streamer: string; file: string } }>(
         "/api/thumbnail/:streamer/:file",
         async (req, reply) => {
-            const user = getCurrentUser(req);
-            if (!user) return reply.code(401).send({error: "Not logged in"});
 
             const {streamer, file} = req.params;
             if (!CHANNEL.test(streamer) || !THUMB_FILE.test(file)) {
                 return reply.code(400).send({error: "Invalid parameters"});
-            }
-            if (!user.streamers.includes(streamer)) {
-                return reply.code(403).send({error: "Not subscribed to this streamer"});
             }
 
             const path = join(RECORDINGS_DIR, streamer, file);

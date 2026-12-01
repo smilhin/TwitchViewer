@@ -17,14 +17,12 @@ function App() {
     return (
         <>
             <Routes>
-                <Route element={<RequireAuth/>}>
-                    <Route element={<MainLayout/>}>
-                        <Route path="/" element={<HomePage/>}/>
-                        <Route path="/settings" element={<SettingsPage/>}/>
-                        <Route path="/watch" element={<WatchPage/>}/>
-                        <Route path="/streamer" element={<StreamerPage/>}/>
-                        <Route path="/account" element={<AccountPage/>}/>
-                    </Route>
+                <Route element={<MainLayout/>}>
+                    <Route path="/" element={<HomePage/>}/>
+                    <Route path="/settings" element={<SettingsPage/>}/>
+                    <Route path="/watch" element={<WatchPage/>}/>
+                    <Route path="/streamer" element={<StreamerPage/>}/>
+                    <Route path="/account" element={<AccountPage/>}/>
                 </Route>
                 <Route element={<LoginLayout/>}>
                     <Route path="/login" element={<LoginPage/>}/>
