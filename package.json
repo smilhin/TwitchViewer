@@ -15,5 +15,8 @@
   ],
   "dependencies": {
     "@videojs/react": "^10.2.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
   }
 }
