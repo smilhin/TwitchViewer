@@ -44,9 +44,9 @@ export function RecordingCard({streamer, recording}: RecordingCardProps) {
                 </div>
             </Link>
             <CardHeader className="px-4 pb-4 pt-2">
-                <CardTitle className="flex items-center justify-between gap-1">
-                    {date}
-                    <Badge variant="secondary">{time}</Badge>
+                <CardTitle className="flex min-w-0 items-center justify-between gap-2">
+                    <span className="min-w-0 truncate">{date}</span>
+                    <Badge className="shrink-0" variant="secondary">{time}</Badge>
                 </CardTitle>
                 <CardDescription className="truncate">{recording.file}</CardDescription>
             </CardHeader>
