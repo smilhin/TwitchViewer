@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "heading": "Налаштування",
+    "pageTitle": "Налаштування — TwitchViewer",
+    "appearance": "Вигляд",
+    "appearanceDescription": "Оберіть тему TwitchViewer.",
+    "darkMode": "Темна тема",
+    "lightMode": "Світла тема",
+    "darkDescription": "Тема «Обсидіанова лисиця»",
+    "lightDescription": "Тепла світла тема",
+    "switchToLight": "Увімкнути світлу тему",
+    "switchToDark": "Увімкнути темну тему"
+  }
+}

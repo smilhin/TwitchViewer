@@ -1,0 +1,25 @@
+{
+  "app": {
+    "title": "TwitchViewer"
+  },
+  "navigation": {
+    "label": "Main navigation",
+    "streamers": "Streamers",
+    "watch": "Watch",
+    "settings": "Settings",
+    "github": "GitHub"
+  },
+  "language": {
+    "switcherLabel": "Interface language",
+    "ukrainian": "Ukrainian",
+    "english": "English",
+    "ukShort": "UA",
+    "enShort": "EN"
+  },
+  "errors": {
+    "loadStreamers": "Could not load streamers.",
+    "loadRecordings": "Could not load recordings.",
+    "addStreamer": "Could not add the streamer.",
+    "deleteStreamer": "Could not delete the streamer."
+  }
+}

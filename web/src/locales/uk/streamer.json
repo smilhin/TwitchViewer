@@ -1,0 +1,22 @@
+{
+  "streamer": {
+    "pageTitle": "Записи {{name}} — TwitchViewer",
+    "emptyPageTitle": "Записи стрімера — TwitchViewer",
+    "selectionEmpty": {
+      "title": "Стрімера не вибрано",
+      "description": "Відкрийте сторінку каналу зі списку стрімерів."
+    },
+    "recordingCount_one": "{{formattedCount}} трансляція",
+    "recordingCount_few": "{{formattedCount}} трансляції",
+    "recordingCount_many": "{{formattedCount}} трансляцій",
+    "recordingCount_other": "{{formattedCount}} трансляції",
+    "loadError": "Не вдалося завантажити записи.",
+    "recordingsEmpty": {
+      "title": "Записів поки немає",
+      "description": "Записи каналу {{name}} з’являться тут."
+    },
+    "recording": {
+      "thumbnailAlt": "Кадр {{index}} із запису за {{date}}"
+    }
+  }
+}

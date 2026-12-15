@@ -1,0 +1,12 @@
+{
+  "watch": {
+    "pageTitle": "Watch recordings — TwitchViewer",
+    "channel": "Channel",
+    "recording": "Recording",
+    "selectStreamer": "Select a streamer…",
+    "selectRecording": "Select a recording…",
+    "noStreamers": "No streamers found.",
+    "noRecordings": "No recordings found.",
+    "playerLabel": "Recording video player"
+  }
+}

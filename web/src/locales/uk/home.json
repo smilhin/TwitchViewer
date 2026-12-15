@@ -1,0 +1,12 @@
+{
+  "home": {
+    "pageTitle": "Стрімери — TwitchViewer",
+    "streamCount_one": "{{formattedCount}} запис",
+    "streamCount_few": "{{formattedCount}} записи",
+    "streamCount_many": "{{formattedCount}} записів",
+    "streamCount_other": "{{formattedCount}} запису",
+    "latest": "Остання трансляція: {{date}}",
+    "latestUnavailable": "Трансляцій поки немає",
+    "avatarAlt": "Аватар каналу {{name}}"
+  }
+}

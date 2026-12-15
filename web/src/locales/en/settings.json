@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "heading": "Settings",
+    "pageTitle": "Settings — TwitchViewer",
+    "appearance": "Appearance",
+    "appearanceDescription": "Choose the TwitchViewer theme.",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
+    "darkDescription": "Obsidian Fox theme",
+    "lightDescription": "Warm light theme",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  }
+}

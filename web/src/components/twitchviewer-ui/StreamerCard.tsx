@@ -2,37 +2,45 @@ import {Card, CardDescription, CardHeader, CardTitle} from "@/components/ui/card
 import type {Streamer} from "@twitchviewer/shared/src/types.ts";
 import {Link} from "react-router-dom";
 import {Badge} from "@/components/ui/badge.tsx";
+import {useTranslation} from "react-i18next";
+import {appLanguage} from "@/locale";
+import {formatDate} from "@/lib/formatters";
+import {StreamCount} from "@/components/twitchviewer-ui/StreamCount.tsx";
 
 type StreamerCardProps = {
     streamer: Streamer;
 };
 
 export function StreamerCard({streamer}: StreamerCardProps) {
+    const {t, i18n} = useTranslation("home");
+    const language = appLanguage(i18n.resolvedLanguage ?? i18n.language);
     const params = new URLSearchParams({
         streamer: streamer.username,
     });
 
     return (
-        <Card className={"m-5 mx-auto"} key={streamer.username}>
-            <Link to={`/streamer?${params}`}>
-                <div className={"aspect-video bg-muted rounded-4xl m-2"}>
-                    <img src={`/api/streamer-pfp/${streamer.username}`} alt="streamer.logo"
-                         className="h-full w-full object-cover rounded-4xl"
+        <Card className="group mx-auto w-full gap-0 overflow-hidden border-border/80 bg-card !p-0 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/25" key={streamer.username}>
+            <Link to={`/${language}/streamer?${params}`}>
+                <div className="m-2 aspect-video overflow-hidden rounded-lg bg-muted">
+                    <img src={`/api/streamer-pfp/${streamer.username}`} alt={t("home.avatarAlt", {name: streamer.username})}
+                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                          loading="lazy"
                          onError={(e) => {
                              const img = e.currentTarget;
                              img.onerror = null;
-                             img.src = "../../../public/logo.png";
+                             img.src = "/logo.png";
                          }}
                     />
                 </div>
             </Link>
-            <CardHeader>
+            <CardHeader className="px-4 pb-4 pt-2">
                 <CardTitle className="flex items-center justify-between gap-1">
                     {streamer.username}
-                    <Badge variant="secondary">{streamer.recordingCount} streams</Badge>
+                    <Badge variant="secondary"><StreamCount count={streamer.recordingCount}/></Badge>
                 </CardTitle>
-                <CardDescription>Latest: {streamer.latest?.startedAt.match(/^\d{4}-\d{2}-\d{2}/)?.[0]}</CardDescription>
+                <CardDescription>{streamer.latest?.startedAt
+                    ? t("home.latest", {date: formatDate(streamer.latest.startedAt, language)})
+                    : t("home.latestUnavailable")}</CardDescription>
             </CardHeader>
 
         </Card>
