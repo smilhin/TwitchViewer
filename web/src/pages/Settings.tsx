@@ -20,7 +20,7 @@ export function SettingsPage() {
                     <CardTitle>{t("settings.appearance")}</CardTitle>
                     <CardDescription>{t("settings.appearanceDescription")}</CardDescription>
                 </CardHeader>
-                <CardContent className="flex items-center justify-between gap-4">
+                <CardContent className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-3">
                         <span className="flex size-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
                             {isDark ? <Moon className="size-5" strokeWidth={1.75}/> : <Sun className="size-5" strokeWidth={1.75}/>}
@@ -30,7 +30,7 @@ export function SettingsPage() {
                             <p className="text-sm text-muted-foreground">{isDark ? t("settings.darkDescription") : t("settings.lightDescription")}</p>
                         </div>
                     </div>
-                    <Button variant="outline" onClick={() => setTheme(isDark ? "light" : "dark")}>
+                    <Button className="w-full sm:w-auto" variant="outline" onClick={() => setTheme(isDark ? "light" : "dark")}>
                         {isDark ? t("settings.switchToLight") : t("settings.switchToDark")}
                     </Button>
                 </CardContent>

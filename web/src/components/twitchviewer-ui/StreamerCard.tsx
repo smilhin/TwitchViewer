@@ -34,9 +34,9 @@ export function StreamerCard({streamer}: StreamerCardProps) {
                 </div>
             </Link>
             <CardHeader className="px-4 pb-4 pt-2">
-                <CardTitle className="flex items-center justify-between gap-1">
-                    {streamer.username}
-                    <Badge variant="secondary"><StreamCount count={streamer.recordingCount}/></Badge>
+                <CardTitle className="flex min-w-0 items-center justify-between gap-2">
+                    <span className="min-w-0 truncate">{streamer.username}</span>
+                    <Badge className="shrink-0" variant="secondary"><StreamCount count={streamer.recordingCount}/></Badge>
                 </CardTitle>
                 <CardDescription>{streamer.latest?.startedAt
                     ? t("home.latest", {date: formatDate(streamer.latest.startedAt, language)})

@@ -41,9 +41,9 @@ export function WatchPage() {
     const recordings = recordingList?.map((r) => r.file) ?? [];
 
     return (
-        <section className="relative flex flex-col gap-6">
+        <section className="relative flex min-w-0 flex-col gap-4 sm:gap-6">
             <div
-                className="grid w-full max-w-3xl gap-4 rounded-xl border border-border bg-card/80 p-4 shadow-lg shadow-black/10 sm:grid-cols-2 sm:p-5">
+                className="grid w-full min-w-0 max-w-3xl gap-4 rounded-xl border border-border bg-card/80 p-3 shadow-lg shadow-black/10 sm:grid-cols-2 sm:p-5">
                 <div className="space-y-2">
                     <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         <Radio className="size-3.5 text-primary"/>{t("watch.channel")}</p>
@@ -85,8 +85,8 @@ export function WatchPage() {
             </div>
 
             <div
-                className="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary via-accent to-primary p-px shadow-2xl shadow-primary/10">
-                <div className="overflow-hidden rounded-lg bg-card p-2 sm:p-3" role="region" aria-label={t("watch.playerLabel")}>
+                className="relative min-w-0 overflow-hidden rounded-xl bg-gradient-to-br from-primary via-accent to-primary p-px shadow-2xl shadow-primary/10">
+                <div className="min-w-0 overflow-hidden rounded-lg bg-card p-1.5 sm:p-3" role="region" aria-label={t("watch.playerLabel")}>
                     <VideoPlayer>
                         <VideoSkin style={{width: '100%', aspectRatio: '16 / 9'}}>
                             {selectedStreamer && selectedRecording && (
