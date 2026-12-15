@@ -1,0 +1,25 @@
+{
+  "app": {
+    "title": "TwitchViewer"
+  },
+  "navigation": {
+    "label": "Головна навігація",
+    "streamers": "Стрімери",
+    "watch": "Перегляд",
+    "settings": "Налаштування",
+    "github": "GitHub"
+  },
+  "language": {
+    "switcherLabel": "Вибір мови інтерфейсу",
+    "ukrainian": "Українська",
+    "english": "Англійська",
+    "ukShort": "UA",
+    "enShort": "EN"
+  },
+  "errors": {
+    "loadStreamers": "Не вдалося завантажити список стрімерів.",
+    "loadRecordings": "Не вдалося завантажити записи.",
+    "addStreamer": "Не вдалося додати стрімера.",
+    "deleteStreamer": "Не вдалося видалити стрімера."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "streamer": {
+    "pageTitle": "{{name}} recordings — TwitchViewer",
+    "emptyPageTitle": "Streamer recordings — TwitchViewer",
+    "selectionEmpty": {
+      "title": "No streamer selected",
+      "description": "Open a channel from the streamer list."
+    },
+    "recordingCount_one": "{{formattedCount}} stream",
+    "recordingCount_other": "{{formattedCount}} streams",
+    "loadError": "Could not load recordings.",
+    "recordingsEmpty": {
+      "title": "No recordings yet",
+      "description": "Recordings from {{name}} will appear here."
+    },
+    "recording": {
+      "thumbnailAlt": "Frame {{index}} from the recording on {{date}}"
+    }
+  }
+}

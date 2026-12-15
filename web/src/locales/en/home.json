@@ -1,0 +1,10 @@
+{
+  "home": {
+    "pageTitle": "Streamers — TwitchViewer",
+    "streamCount_one": "{{formattedCount}} recording",
+    "streamCount_other": "{{formattedCount}} recordings",
+    "latest": "Latest stream: {{date}}",
+    "latestUnavailable": "No streams yet",
+    "avatarAlt": "{{name}} channel avatar"
+  }
+}

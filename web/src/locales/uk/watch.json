@@ -1,0 +1,12 @@
+{
+  "watch": {
+    "pageTitle": "Перегляд записів — TwitchViewer",
+    "channel": "Канал",
+    "recording": "Запис",
+    "selectStreamer": "Виберіть стрімера…",
+    "selectRecording": "Виберіть запис…",
+    "noStreamers": "Стрімерів не знайдено.",
+    "noRecordings": "Записів не знайдено.",
+    "playerLabel": "Відеопрогравач запису"
+  }
+}
